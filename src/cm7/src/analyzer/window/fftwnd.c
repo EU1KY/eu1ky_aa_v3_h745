@@ -97,27 +97,27 @@ static void FIncr(uint32_t step1)
     }
 }
 
-static void FFTWND_FDecr_10k(void)
+static void FFTWND_FDecr_500k(void)
 {
     FDecr(500000);
 }
-static void FFTWND_FDecr_5k(void)
+static void FFTWND_FDecr_100k(void)
 {
     FDecr(100000);
 }
-static void FFTWND_FDecr_1k(void)
+static void FFTWND_FDecr_5k(void)
 {
     FDecr(5000);
 }
-static void FFTWND_FIncr_1k(void)
+static void FFTWND_FIncr_5k(void)
 {
     FIncr(5000);
 }
-static void FFTWND_FIncr_5k(void)
+static void FFTWND_FIncr_100k(void)
 {
     FIncr(100000);
 }
-static void FFTWND_FIncr_10k(void)
+static void FFTWND_FIncr_500k(void)
 {
     FIncr(500000);
 }
@@ -137,12 +137,12 @@ static const struct HitRect hitArr[] =
     //        x0,   y0, width,  height, callback
     HITRECT(   0, 200, 100,  80, FFTWND_ExitWnd),
     HITRECT(   0, 140, 480, 140, FFTWND_SwitchDispMode),
-    HITRECT(   0,   0,  80, 100, FFTWND_FDecr_10k),
-    HITRECT(  80,   0,  80, 100, FFTWND_FDecr_5k),
-    HITRECT( 160,   0,  70, 100, FFTWND_FDecr_1k),
-    HITRECT( 250,   0,  70, 100, FFTWND_FIncr_1k),
-    HITRECT( 320,   0,  80, 100, FFTWND_FIncr_5k),
-    HITRECT( 400,   0,  80, 100, FFTWND_FIncr_10k),
+    HITRECT(   0,   0,  80, 100, FFTWND_FDecr_500k),
+    HITRECT(  80,   0,  80, 100, FFTWND_FDecr_100k),
+    HITRECT( 160,   0,  70, 100, FFTWND_FDecr_5k),
+    HITRECT( 250,   0,  70, 100, FFTWND_FIncr_5k),
+    HITRECT( 320,   0,  80, 100, FFTWND_FIncr_100k),
+    HITRECT( 400,   0,  80, 100, FFTWND_FIncr_500k),
     HITEND
 };
 
