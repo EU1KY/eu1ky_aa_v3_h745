@@ -212,6 +212,11 @@ void OSL_CorrectErr(uint32_t fhz, float *magdif, float *phdif)
         magnitude_correction = osl_errCorr[idx].mag0;
         phase_correction = osl_errCorr[idx].phase0;
     }
+    else if (idx + 1 >= (int32_t)OSL_NUM_VALID_ENTRIES)
+    {//fhz is above the last calibration point: use the last entry as is
+        magnitude_correction = osl_errCorr[idx].mag0;
+        phase_correction = osl_errCorr[idx].phase0;
+    }
     else
     { // Interpolate
         uint32_t f1 = OSL_GetCalFreqByIdx(idx);
@@ -424,8 +429,8 @@ static void OSL_StoreFile(void)
     if (FR_OK != res)
         CRASHF("Failed to open file %s for write: error %d", path, res);
     UINT bw;
-    res = f_write(&fp, osl_data, sizeof(osl_data), &bw);
-    if (FR_OK != res || bw != sizeof(osl_data))
+    res = f_write(&fp, osl_data, sizeof(*osl_data) * OSL_NUM_VALID_ENTRIES, &bw);
+    if (FR_OK != res || bw != sizeof(*osl_data) * OSL_NUM_VALID_ENTRIES)
         CRASHF("Failed to write file %s: error %d", path, res);
     f_close(&fp);
 #endif // FS_ENABLED
@@ -561,6 +566,9 @@ static float complex OSL_CorrectG(uint32_t fhz, float complex gMeasured)
     i = GetIndexForFreq(fhz); //Nearest lower OSL file record index
 
     if (fhz == OSL_GetCalFreqByIdx(i)) //We already have exact value for this frequency
+        oslData = osl_data[i];
+    else if (i + 1 >= (int32_t)OSL_NUM_VALID_ENTRIES)
+    //fhz is above the last calibration point: use the last entry as is
         oslData = osl_data[i];
     else if (i == 0)
     {//Corner case. Linearly interpolate two OSL factors for two nearby records
