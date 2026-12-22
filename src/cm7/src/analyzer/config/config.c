@@ -496,7 +496,7 @@ void CFG_Flush(void)
     {
         UINT bw;
         CFG_SetParam(CFG_PARAM_VERSION, *(uint32_t*)AAVERSION);
-        res = f_write(&fo, g_cfg_array, sizeof(g_cfg_array), &bw);
+        f_write(&fo, g_cfg_array, sizeof(g_cfg_array), &bw);
         res = f_close(&fo);
     }
     else
