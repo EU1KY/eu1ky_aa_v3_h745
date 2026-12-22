@@ -92,7 +92,7 @@ void si5351_Init(void)
 
     //Powerdown all output drivers
     uint8_t a;
-    for (a = SI5351_CLK0_CTRL; a <= SI5351_CLK0_CTRL; a++)
+    for (a = SI5351_CLK0_CTRL; a <= SI5351_CLK2_CTRL; a++)
     {
         si5351_write(a, SI5351_CLK_POWERDOWN);
     }
