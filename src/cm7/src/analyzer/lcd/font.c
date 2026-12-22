@@ -173,6 +173,10 @@ int FONT_Printf(uint16_t x, uint16_t y, const char *fmt, ...)
     va_list ap;
     va_start (ap, fmt);
     np = vsnprintf(tmpBuf, 255, fmt, ap);
+    if (np < 0)
+        np = 0;
+    else if (np > 255)
+        np = 255;
     tmpBuf[np] = '\0';
     va_end(ap);
     return FONT_Write(_font, _fgColor, _bgColor, x, y, tmpBuf);
@@ -184,6 +188,10 @@ int FONT_Print(FONTS fnt, LCDColor fg, LCDColor bg, uint16_t x, uint16_t y, cons
     va_list ap;
     va_start (ap, fmt);
     np = vsnprintf(tmpBuf, 255, fmt, ap);
+    if (np < 0)
+        np = 0;
+    else if (np > 255)
+        np = 255;
     tmpBuf[np] = '\0';
     va_end(ap);
     return FONT_Write(fnt, fg, bg, x, y, tmpBuf);
