@@ -41,7 +41,7 @@ static void KeybHitCb(const TEXTBOX_t* tb)
     }
     uint32_t digit = (uint32_t)(tb->text[0] - '0');
     uint32_t val = strtoul(txtbuf, 0, 10);
-    if (val > UINT32_MAX/10)
+    if (val > (UINT32_MAX - digit) / 10)
         return;
     val = val * 10 + digit;
     sprintf(txtbuf, "%lu", val);
