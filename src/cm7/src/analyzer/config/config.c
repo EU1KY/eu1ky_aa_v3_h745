@@ -799,7 +799,7 @@ void CFG_ParamWnd(void)
         {
             if (rqExit)
             {
-                CFG_Init();
+                CFG_Init(); //Intentional: reload configuration from file, discarding unsaved changes
                 return;
             }
             Sleep(50);
