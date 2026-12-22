@@ -734,6 +734,8 @@ static void DrawS11()
 
     if (minS11 < -60.f)
         minS11 = -60.f;
+    else if (minS11 >= 0.f)
+        minS11 = -1.f; //S11 of exactly 0 dB over the whole sweep: avoid division by zero below
 
     int nticks = 14; //Max number of intermediate ticks of labels
     float range = nicenum(-minS11, 0);
