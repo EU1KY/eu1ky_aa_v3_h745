@@ -173,6 +173,7 @@ uint32_t KeyboardWindow(char* buffer, uint32_t max_len, const char* header_text)
         max_len = sizeof(txtbuf) - 1;
     maxlen = max_len;
     memcpy(txtbuf, buffer, max_len);
+    txtbuf[max_len] = '\0';
     presult = buffer;
 
     FONT_Write(FONT_FRAN, LCD_LGRAY, LCD_BLACK, KBDX0, 0, header_text);
