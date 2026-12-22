@@ -276,13 +276,13 @@ REMEASURE:
     }
 
     //Now perform filtering to remove outliers with sigma > 1.0
-    mag_v = DSP_FilterArray(mag_v_buf, nMeasurements, retries);
-    mag_i = DSP_FilterArray(mag_i_buf, nMeasurements, retries);
-    phdif = DSP_FilterArray(phdif_buf, nMeasurements, retries);
+    mag_v = DSP_FilterArray(mag_v_buf, nMeasurements, retries > 0);
+    mag_i = DSP_FilterArray(mag_i_buf, nMeasurements, retries > 0);
+    phdif = DSP_FilterArray(phdif_buf, nMeasurements, retries > 0);
     if (mag_v == 0.0f || mag_i == 0.0f || phdif == 0.0f)
-    {//need to measure again : too much noise detected
-        retries--;
-        goto REMEASURE;
+    {//Too much noise detected: measure again, but no more than retries times
+        if (retries-- > 0)
+            goto REMEASURE;
     }
 
     magdif = mag_v / _nonz(mag_i);
