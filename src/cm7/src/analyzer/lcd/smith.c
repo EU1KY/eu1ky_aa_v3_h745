@@ -207,10 +207,10 @@ void SMITH_DrawGEndMark(LCDColor color)
 {
     if (lastxoffset == INT_MAX)
         return;
-    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset), LCD_RED);
-    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset-1, centery+lastyoffset), LCD_RED);
-    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset+1, centery+lastyoffset), LCD_RED);
-    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset-1), LCD_RED);
-    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset+1), LCD_RED);
+    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset), color);
+    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset-1, centery+lastyoffset), color);
+    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset+1, centery+lastyoffset), color);
+    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset-1), color);
+    LCD_SetPixel(LCD_MakePoint(centerx+lastxoffset, centery+lastyoffset+1), color);
     lastxoffset = INT_MAX;
 }
