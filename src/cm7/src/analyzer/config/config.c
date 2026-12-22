@@ -612,7 +612,7 @@ const char * CFG_GetStringValue(uint32_t param_idx)
         break;
     case CFG_PARAM_T_CH:
         memcpy(tstr, &uval, 4);
-        tstr[5] = '\0';
+        tstr[4] = '\0';
         break;
     default:
         return "";
