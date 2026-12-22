@@ -279,38 +279,30 @@ void FFTWND_Proc(void)
             pData = &audioBuf[NDUMMY];
             for (i = 0; i < NSAMPLES; i ++)
             {
+                //Compute into int32_t: the result can go negative for strong
+                //positive samples, and would wrap around in an unsigned type
+                int32_t y_left = 210 - (int32_t)(*pData++ * windowfunc[i*step]) / 200;
+                int32_t y_right = 210 - (int32_t)(*pData++ * windowfunc[i*step]) / 200;
+                if (y_left > LCD_GetHeight()-1)
+                    y_left = LCD_GetHeight()-1;
+                if (y_left < 140)
+                    y_left = 140;
+                if (y_right > LCD_GetHeight()-1)
+                    y_right = LCD_GetHeight()-1;
+                if (y_right < 140)
+                    y_right = 140;
                 if (i == 0)
                 {
-                    lasty_left = 210 - (int)(*pData++ * windowfunc[i*step]) / 500;
-                    if (lasty_left > LCD_GetHeight()-1)
-                        lasty_left = LCD_GetHeight()-1;
-                    if (lasty_left < 0)
-                        lasty_left = 0;
-                    LCD_SetPixel(LCD_MakePoint(i, lasty_left), LCD_COLOR_GREEN);
-                    lasty_right = 210 - (int)(*pData++ * windowfunc[i*step]) / 500;
-                    if (lasty_right > LCD_GetHeight()-1)
-                        lasty_right = LCD_GetHeight()-1;
-                    if (lasty_right < 140)
-                        lasty_right = 140;
-                    LCD_SetPixel(LCD_MakePoint(i, lasty_right), LCD_COLOR_RED);
+                    LCD_SetPixel(LCD_MakePoint(i, y_left), LCD_COLOR_RED);
+                    LCD_SetPixel(LCD_MakePoint(i, y_right), LCD_COLOR_GREEN);
                 }
                 else
                 {
-                    uint16_t y_left = 210 - (int)(*pData++ * windowfunc[i*step]) / 200; //500;
-                    uint16_t y_right = 210 - (int)(*pData++ * windowfunc[i*step]) / 200; //500;
-                    if (y_left > LCD_GetHeight()-1)
-                        y_left = LCD_GetHeight()-1;
-                    if (y_left < 140)
-                        y_left = 140;
-                    if (y_right > LCD_GetHeight()-1)
-                        y_right = LCD_GetHeight()-1;
-                    if (y_right < 140)
-                        y_right = 140;
                     LCD_Line(LCD_MakePoint(i-1, lasty_left), LCD_MakePoint(i, y_left), LCD_RED);
                     LCD_Line(LCD_MakePoint(i-1, lasty_right), LCD_MakePoint(i, y_right), LCD_GREEN);
-                    lasty_left = y_left;
-                    lasty_right = y_right;
                 }
+                lasty_left = y_left;
+                lasty_right = y_right;
                 pData += (step * 2 - 2);
                 if (i >= LCD_GetWidth()-1)
                     break;
