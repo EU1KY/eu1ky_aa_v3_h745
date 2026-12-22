@@ -581,16 +581,22 @@ static void ADF4351_SetRegisterBuf(int addr, uint32_t val)
     {
     case 0 :
         ADF4351_Reg0.w = val;
+        break;
     case 1 :
         ADF4351_Reg1.w = val;
+        break;
     case 2 :
         ADF4351_Reg2.w = val;
+        break;
     case 3 :
         ADF4351_Reg3.w = val;
+        break;
     case 4 :
         ADF4351_Reg4.w = val;
+        break;
     case 5 :
         ADF4351_Reg5.w = val;
+        break;
     }
 }
 
