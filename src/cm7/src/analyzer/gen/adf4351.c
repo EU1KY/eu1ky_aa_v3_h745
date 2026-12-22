@@ -407,11 +407,11 @@ static ADF4351_RFDIV_t ADF4351_Select_Output_Divider(double RFoutFrequency)
 {
     // Select divider
     if (RFoutFrequency >= 2200000000.0) return ADF4351_RFDIV_1;
-    if (RFoutFrequency < 2200000000.0) return ADF4351_RFDIV_2;
-    if (RFoutFrequency < 1100000000.0) return ADF4351_RFDIV_4;
-    if (RFoutFrequency < 550000000.0) return ADF4351_RFDIV_8;
-    if (RFoutFrequency < 275000000.0) return ADF4351_RFDIV_16;
-    if (RFoutFrequency < 137500000.0) return ADF4351_RFDIV_32;
+    if (RFoutFrequency >= 1100000000.0) return ADF4351_RFDIV_2;
+    if (RFoutFrequency >= 550000000.0) return ADF4351_RFDIV_4;
+    if (RFoutFrequency >= 275000000.0) return ADF4351_RFDIV_8;
+    if (RFoutFrequency >= 137500000.0) return ADF4351_RFDIV_16;
+    if (RFoutFrequency >= 68750000.0) return ADF4351_RFDIV_32;
     return ADF4351_RFDIV_64;
 }
 
