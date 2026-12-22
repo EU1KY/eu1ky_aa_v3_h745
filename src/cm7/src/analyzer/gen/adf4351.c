@@ -492,7 +492,7 @@ static ADF4351_ERR_t UpdateFrequencyRegisters(double RFout, double REFin, double
         MOD = 2;
 
     *RFoutCalc = (((double)((double)INT + ((double)FRAC / (double)MOD)) * (double)PFDFreq / OutputDivider) * ((ADF4351_Reg4.b.Feedback == 1) ? 1 : OutputDivider));
-    N = INT + (FRAC / MOD);
+    N = (double)INT + ((double)FRAC / (double)MOD);
 
     // N is out of range!
     if ((N < 23) | (N > 65635)) return ADF4351_Err_InvalidN;
