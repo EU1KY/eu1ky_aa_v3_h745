@@ -96,6 +96,8 @@ static void DrawSmallSmith(int X0, int Y0, int R, float complex rx)
     {
         if (i == 10)
             continue;
+        if (vswr500[i] >= 9999.0f)
+            continue; //Skip invalid points (frequency out of range)
         float complex Gx = OSL_GFromZ(z500[i], CFG_GetParam(CFG_PARAM_R0));
         SMITH_DrawG(Gx, LCD_RGB(0, 0, 192));
         SMITH_ResetStartPoint();
@@ -122,7 +124,8 @@ static int Scan500(void)
     }
     else
     {
-        vswr500[i] = 9999.0;
+        vswr500[i] = 9999.0; //Invalid point marker: frequency is out of range
+        z500[i] = 0.0f + 0.0fi;
     }
     BSP_LCD_SelectLayer(!BSP_LCD_GetActiveLayer());
     LCD_Line(LCD_MakePoint(SCAN_ORIGIN_X, SCAN_ORIGIN_Y), LCD_MakePoint(SCAN_ORIGIN_X + i * 10, SCAN_ORIGIN_Y), LCD_GREEN);
