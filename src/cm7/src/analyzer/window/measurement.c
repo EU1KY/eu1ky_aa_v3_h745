@@ -207,6 +207,8 @@ static void MeasurementModeDraw(DSP_RX rx)
             {
                 fi_degrees += 180.f;
             }
+            //NB: raw bytes \xd4 and \xb0 are printed intentionally: they are the
+            //theta (phase) and degree sign characters in the LCD font encoding
             sprintf(&str[strlen(str)], ", \xd4: %.1f\xb0", fi_degrees);
         }
 
