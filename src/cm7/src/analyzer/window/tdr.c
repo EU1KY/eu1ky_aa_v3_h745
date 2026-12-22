@@ -117,7 +117,10 @@ static void TDR_Scan(void)
             max = d;
         }
     }
-    normFactor = 1.f / fabs(max);
+    if (max > 0.f)
+        normFactor = 1.f / max;
+    else
+        normFactor = 1.f; //All-zero scan: avoid division by zero (flat zero graph)
 }
 
 static void TDR_Exit(void)
