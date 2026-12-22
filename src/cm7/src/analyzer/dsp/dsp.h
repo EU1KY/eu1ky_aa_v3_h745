@@ -30,8 +30,6 @@ float DSP_MeasuredPhaseDeg(void);
 float DSP_MeasuredPhase(void);
 float DSP_MeasuredMagVmv(void);
 float DSP_MeasuredMagImv(void);
-float complex DSP_MeasuredMagPhaseV(void);
-float complex DSP_MeasuredMagPhaseI(void);
 
 float DSP_CalcVSWR(DSP_RX Z);
 uint32_t DSP_GetIF(void);

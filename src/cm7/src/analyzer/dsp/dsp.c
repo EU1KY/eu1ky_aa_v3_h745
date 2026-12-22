@@ -51,8 +51,6 @@ const float complex *prfft   = (float complex*)rfft_output;
 int16_t audioBuf[(NSAMPLES + NDUMMY) * 2] __attribute__((section(".axisram"))) __attribute__((aligned(8)));
 
 //Measurement results
-static float complex magphase_v = 0.1f+0.fi; //Measured magnitude and phase for V channel
-static float complex magphase_i = 0.1f+0.fi; //Measured magnitude and phase for I channel
 static float magmv_v = 1.;                   //Measured magnitude in millivolts for V channel
 static float magmv_i = 1.;                   //Measured magnitude in millivolts for I channel
 static float magdif = 1.f;                   //Measured magnitude ratio
@@ -331,16 +329,6 @@ float DSP_MeasuredDiffdB(void)
 float DSP_MeasuredDiff(void)
 {
     return magdif;
-}
-
-float complex DSP_MeasuredMagPhaseV(void)
-{
-    return magphase_v;
-}
-
-float complex DSP_MeasuredMagPhaseI(void)
-{
-    return magphase_i;
 }
 
 float DSP_MeasuredMagVmv(void)
